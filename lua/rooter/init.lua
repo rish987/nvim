@@ -41,4 +41,5 @@ local set_root = function()
   tcd_set[vim.api.nvim_get_current_tabpage()] = true
 end
 
-vim.api.nvim_create_autocmd({"VimEnter","BufReadPost","BufEnter"}, { nested = true, callback = set_root })
+vim.keymap.set("n", "<leader>S", set_root)
+-- vim.api.nvim_create_autocmd({"VimEnter","BufReadPost","BufEnter"}, { nested = true, callback = set_root })
