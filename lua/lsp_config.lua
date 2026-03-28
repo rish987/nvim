@@ -37,7 +37,10 @@ local on_attach = function(client, bufnr)
   end
 
   local better_n = require"better-n"
-  local diag = better_n.create({previous = vim.diagnostic.goto_prev, next = vim.diagnostic.goto_next})
+  local diag = better_n.create({
+    previous = function() vim.diagnostic.jump({count = -1}) end,
+    next = function() vim.diagnostic.jump({count = 1}) end
+  })
 
   vim.keymap.set({ "n", "x" }, "[d", diag.previous, {buffer = true})
   vim.keymap.set({ "n", "x" }, "]d", diag.next, {buffer = true})
