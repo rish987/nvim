@@ -8,7 +8,7 @@ return {
       require"mason".setup {}
       require"neodev".setup {}
 
-      local lspconfig = require "lspconfig"
+      local lspconfig = vim.lsp.config
 
       local library = vim.api.nvim_get_runtime_file('lua', true)
       -- local library = vim.api.nvim_get_runtime_file("", true)
@@ -57,18 +57,19 @@ return {
         -- },
       }
 
-      local servers = { "lua_ls", "rust_analyzer", "clangd", "clojure_lsp", "texlab", "fennel_ls"}
-      for _, server in ipairs(servers) do
-        local opts = {}
-
-        local override = settings_override[server]
-        if override then opts.settings = override end
-
-        opts.on_attach = require "lsp_config".on_attach
-        opts.capabilities = require('cmp_nvim_lsp').default_capabilities()
-
-        lspconfig[server].setup(opts)
-      end
+      -- local servers = { "lua_ls", "rust_analyzer", "clangd", "clojure_lsp", "texlab", "fennel_ls"}
+      -- for _, server in ipairs(servers) do
+      --   local opts = {}
+      --
+      --   local override = settings_override[server]
+      --   if override then opts.settings = override end
+      --
+      --   opts.on_attach = require "lsp_config".on_attach
+      --   opts.capabilities = require('cmp_nvim_lsp').default_capabilities()
+      --
+      --
+      --   vim.lsp.config[server].setup(opts)
+      -- end
     end,
     dependencies = {
       "neovim/nvim-lspconfig"

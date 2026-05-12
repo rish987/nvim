@@ -1,6 +1,6 @@
 return {
   {
-    "ggandor/leap.nvim",
+    url = "https://codeberg.org/andyg/leap.nvim",
     lazy = false,
     config = function (_, _)
       --local util = require"config_util"
@@ -23,6 +23,8 @@ return {
 
       leap.add_default_mappings()
         leap.opts.special_keys.prev_target = { '<s-enter>', ',' }
+      vim.keymap.set({ 'n', 'x', 'o' }, 's', '<Plug>(leap)')
+      vim.keymap.set('n', 'S', '<Plug>(leap-from-window)')
 
       local function get_line_starts(winid, forward, empty, beginning)
         local wininfo =  vim.fn.getwininfo(winid)[1]
