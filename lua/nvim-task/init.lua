@@ -232,22 +232,22 @@ end
 
 vim.keymap.set("n", test_mappings.toggle, M.toggle_curr_test)
 
-vim.keymap.set(
-  { "n", "o", "x" },
-  "<C-n>",
-  function ()
-    print"HERE 1!"
-  end
-)
-
-vim.keymap.set(
-  { "n", "o", "x" },
-  "<C-p>",
-  function ()
-    -- require('alternate').test()
-    print"HERE 2!"
-  end
-)
+-- vim.keymap.set(
+--   { "n", "o", "x" },
+--   "<C-n>",
+--   function ()
+--     print"HERE 1!"
+--   end
+-- )
+--
+-- vim.keymap.set(
+--   { "n", "o", "x" },
+--   "<C-p>",
+--   function ()
+--     -- require('alternate').test()
+--     print"HERE 2!"
+--   end
+-- )
 
 return M
 

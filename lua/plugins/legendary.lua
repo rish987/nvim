@@ -50,8 +50,8 @@ return {
       {"<leader>D", "<Cmd>Bdelete<CR>"},
       {"<leader>n", "/<C-p><CR>"}, -- to get around better-n when necessary
       {"<leader>N", "?<C-p><CR>"}, -- to get around better-n when necessary
-      {"<C-Tab>", "<Cmd>bn<CR>"},
-      {"<C-b>", "<Cmd>bp<CR>"},
+      {"<C-n>", "<Cmd>bn<CR>"},
+      {"<C-p>", "<Cmd>bp<CR>"},
     }
   }
 }
