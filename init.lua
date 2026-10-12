@@ -260,6 +260,13 @@ vim.cmd([[
   " nnoremap gp `[v`]
 ]])
 
+-- Mouse selections copy to the system clipboard on release, matching tmux's
+-- copy-on-select in the other panes (drag, double-click word, triple-click line).
+for _, release in ipairs({ "<LeftRelease>", "<2-LeftRelease>", "<3-LeftRelease>" }) do
+  vim.keymap.set("x", release, '"+y<Cmd>echo "Copied to clipboard"<CR>',
+    { desc = "Copy mouse selection to the system clipboard" })
+end
+
 -- local info_was_open = false
 -- vim.api.nvim_create_autocmd({"InsertEnter"},
 --   {
